@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mine-clone-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mineclone
+    ports:
+      - "5432:5432"
+    volumes:
+      - mine-clone-pg:/var/lib/postgresql/data
+
+volumes:
+  mine-clone-pg:
